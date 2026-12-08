@@ -32,7 +32,7 @@
   "main": "postcss.config.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/scalekit-inc/scalekit-nextjs-example.git"
+    "url": "git+https://github.com/scalekit-developers/scalekit-nextjs-demo.git"
   },
   "keywords": [
     "scalekit",
@@ -42,7 +42,7 @@
   "author": "Scalekit Team",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/scalekit-inc/scalekit-nextjs-example/issues"
+    "url": "https://github.com/scalekit-developers/scalekit-nextjs-demo/issues"
   },
-  "homepage": "https://github.com/scalekit-inc/scalekit-nextjs-example#readme"
+  "homepage": "https://github.com/scalekit-developers/scalekit-nextjs-demo#readme"
 }
