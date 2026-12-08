@@ -59,7 +59,7 @@ cp .env.example .env.local
 
 2. Update `.env.local` with your Scalekit credentials:
 ```bash
-SCALEKIT_ENV_URL=your_env_url
+SCALEKIT_ENVIRONMENT_URL=your_env_url
 SCALEKIT_CLIENT_ID=your_client_id  
 SCALEKIT_CLIENT_SECRET=your_client_secret
 ```
@@ -91,11 +91,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## 🔗 Helpful Links
 
 ### 📖 Quickstart Guides
-- [**SSO Integration**](https://docs.scalekit.com/sso/quickstart/) - Implement enterprise Single Sign-on
-- [**Full Stack Auth**](https://docs.scalekit.com/fsa/quickstart/) - Complete authentication solution
+- [**SSO Integration**](https://docs.scalekit.com/authenticate/sso/add-modular-sso/) - Implement enterprise Single Sign-on
+- [**Full Stack Auth**](https://docs.scalekit.com/authenticate/fsa/quickstart/) - Complete authentication solution
 - [**Passwordless Auth**](https://docs.scalekit.com/passwordless/quickstart/) - Modern authentication flows
-- [**Social Logins**](https://docs.scalekit.com/social-logins/quickstart/) - Popular social identity providers
-- [**Machine-to-Machine**](https://docs.scalekit.com/m2m/quickstart/) - API authentication
+- [**Social Logins**](https://docs.scalekit.com/authenticate/auth-methods/social-logins/) - Popular social identity providers
+- [**Machine-to-Machine**](https://docs.scalekit.com/authenticate/m2m/api-auth-quickstart/) - API authentication
 
 ### 📚 Documentation & Reference
 - [**API Reference**](https://docs.scalekit.com/apis) - Complete API documentation
@@ -103,9 +103,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - [**API Authentication Guide**](https://docs.scalekit.com/guides/authenticate-scalekit-api/) - Secure API access
 
 ### 🛠️ Additional Resources
-- [**Setup Guide**](https://docs.scalekit.com/guides/setup-scalekit/) - Initial platform configuration
-- [**Code Examples**](https://docs.scalekit.com/directory/code-examples/) - Ready-to-use code snippets
-- [**Admin Portal Guide**](https://docs.scalekit.com/directory/guides/admin-portal/) - Administrative interface
+- [**Setup Guide**](https://docs.scalekit.com/authenticate/set-up-scalekit/) - Initial platform configuration
+- [**Code Examples**](https://docs.scalekit.com/directory/code-samples/) - Ready-to-use code snippets
+- [**Admin Portal Guide**](https://docs.scalekit.com/authenticate/sso/admin-portal/) - Administrative interface
 
 ## 📱 More Example Apps
 
