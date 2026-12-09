@@ -1,6 +1,6 @@
 # AGENTS.md: Scalekit Next.js demo (scalekit-nextjs-demo)
 
-Next.js 14 (App Router, TypeScript) app that signs users in with Scalekit SSO: the `/login` page offers three ways to start SSO (organization ID, connection ID, email), and `/me` shows the signed-in user. Entry points: `app/actions/login.ts` (server action that builds the authorize URL) and `app/auth/callback/route.ts`.
+Next.js 14 (App Router, TypeScript) app that signs users in with Scalekit SSO: the `/login` page offers three ways to start SSO (organization ID, connection ID, email), and `/me` shows the signed-in user. Entry points: `app/actions/login.ts` (server action that builds the authorize URL), `app/api/auth/login/route.ts` (the same login as one GET) and `app/auth/callback/route.ts`.
 
 ## How to run this example
 1. Install Scalekit's setup skill: `npx skills add scalekit-inc/authstack --skill setup-saaskit`, then read `.agents/skills/setup-saaskit/SKILL.md`. This example's code is complete, so the skill's part is the dashboard: where the API credentials live, and how to set up the redirect URI below. Step 2 is how the credentials reach `.env`.
@@ -18,11 +18,11 @@ When a run fails, give the developer the printed message and its next step. Fixe
 | Setting | Value |
 |---|---|
 | Redirect URI | `http://localhost:3000/auth/callback` |
-| Login request | `GET http://localhost:3000/login` |
+| Login request | `GET http://localhost:3000/api/auth/login` |
 | Scopes | `openid profile email` |
 | Test login | In a development environment, sign in with any `@example.com` email address. Scalekit's Test Organization sends it to the SSO simulator; fill in the form and submit |
 
-No extra organization or SSO connection. `GET /login` returns the login page; each of its forms calls the `getAuthorizationUrl` server action, which sets a `state` cookie and returns the authorize URL that the browser then follows. The scopes are the Node SDK's default (the code sets none).
+No extra organization or SSO connection. `GET /login` returns the login page; each of its forms calls the `getAuthorizationUrl` server action, which sets a `state` cookie and returns the authorize URL that the browser then follows. `GET /api/auth/login` (`app/api/auth/login/route.ts`) runs the same action and redirects, so one request starts a login; it takes `connectionId` as an optional query parameter. The scopes are the Node SDK's default (the code sets none).
 
 ## Env vars (`cp .env.example .env`)
 | Name | Where to get it | Required |
@@ -38,7 +38,7 @@ npm run build && npm start
 ```
 
 ## Expected output
-`▲ Next.js 14.1.4` and `- Local: http://localhost:3000`, then `✓ Ready`. Opening http://localhost:3000 redirects to `/login`. Submitting a form there sends the browser to `https://<your-env>/oauth/authorize?…`. After the simulator login, the app redirects to `/me` and shows the user's name, email and username.
+`▲ Next.js 14.1.4` and `- Local: http://localhost:3000`, then `✓ Ready`. Opening http://localhost:3000 redirects to `/login`. Submitting a form there, or opening http://localhost:3000/api/auth/login, sends the browser to `https://<your-env>/oauth/authorize?…`. After the simulator login, the app redirects to `/me` and shows the user's name, email and username.
 
 ## Scalekit calls
 `new Scalekit(envUrl, clientId, clientSecret)` from `@scalekit-sdk/node` (`service/auth.ts`), `getAuthorizationUrl` (with `state` and `connectionId`), `authenticateWithCode(code, redirectUri)`.
