@@ -17,68 +17,57 @@ A modern Next.js application demonstrating <a href="https://scalekit.com" target
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 
-## 🚀 What This Demo Shows
-
-- **Enterprise SSO Integration**: SAML/OIDC authentication flows using Scalekit
-- **Next.js App Router**: Modern Next.js 13+ patterns with server actions
-- **Session Management**: Secure authentication state with HTTP-only cookies
-- **OAuth 2.0 Flows**: Authorization code flow with CSRF protection
-- **User Profile Management**: Authenticated user data display
-- **Modern UI/UX**: Clean, responsive interface with Tailwind CSS
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-1. [Sign up](https://scalekit.com) for a Scalekit account
-2. Get your `env_url`, `client_id` and `client_secret` from the Scalekit dashboard
-
-### Installation
+## Run it with your agent
 
 ```bash
-# Clone the repository
 git clone https://github.com/scalekit-developers/scalekit-nextjs-demo.git
 cd scalekit-nextjs-demo
-
-# Install dependencies
-npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
 ```
 
-### Configuration
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
 
-1. Copy the environment variables:
-```bash
-cp .env.example .env.local
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
 ```
 
-2. Update `.env.local` with your Scalekit credentials:
-```bash
-SCALEKIT_ENVIRONMENT_URL=your_env_url
-SCALEKIT_CLIENT_ID=your_client_id  
-SCALEKIT_CLIENT_SECRET=your_client_secret
-```
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-### Development
+**Expected result:** the app starts on http://localhost:3000 and opens the login page. Submitting a form sends you to Scalekit's sign-in. In a development environment, any `@example.com` email reaches the SSO simulator, and after you submit its form the app shows your name and email on `/me`.
 
-Run the development server:
+Your agent reads [`AGENTS.md`](AGENTS.md) for the redirect URI, env vars, expected output and gotchas.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What this demo shows
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Enterprise SSO integration**: SAML/OIDC authentication flows using Scalekit
+- **Next.js App Router**: server actions and a route handler for the callback
+- **Session management**: authentication state in HTTP-only cookies
+- **OAuth 2.0**: authorization code flow with a `state` check against CSRF
+- **User profile**: the signed-in user's details on `/me`
+
+## Prerequisites
+- Node.js 18.17 or later
+- A [Scalekit](https://scalekit.com) account, with your environment URL, client ID and client secret (Developers → Settings → API Credentials)
+
+## Run it yourself
+1. In the Scalekit dashboard, add `http://localhost:3000/auth/callback` under Authentication → Redirect URLs.
+2. Copy the env file and fill in your credentials:
+   ```bash
+   cp .env.example .env
+   ```
+   ```bash
+   SCALEKIT_ENVIRONMENT_URL=your_env_url
+   SCALEKIT_CLIENT_ID=your_client_id
+   SCALEKIT_CLIENT_SECRET=your_client_secret
+   ```
+3. Install, build and start (the build reads `.env`, so do step 2 first):
+   ```bash
+   npm ci
+   npm run build && npm start
+   ```
+   For development with hot reload, run `npm run dev` instead.
+4. Open [http://localhost:3000](http://localhost:3000).
 
 ## 🔧 Tech Stack
 

@@ -20,10 +20,10 @@ export async function GET(request: NextRequest) {
       })
     }
     request.cookies.delete("state");
-    const { user, accessToken } = await scalekit.authenticateWithCode({
-      redirectUri: process.env.AUTH_REDIRECT_URI!,
-      code: code
-    })
+    const { user, accessToken } = await scalekit.authenticateWithCode(
+      code,
+      process.env.AUTH_REDIRECT_URI!
+    )
     const url = request.nextUrl.clone();
     url.searchParams.delete("code");
     url.pathname = "/me";
