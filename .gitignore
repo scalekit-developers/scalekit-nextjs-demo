@@ -35,3 +35,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Scalekit setup skill (installed by the README's agent prompt)
+.agents/
+skills-lock.json
